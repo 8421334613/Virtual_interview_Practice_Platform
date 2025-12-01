@@ -168,7 +168,8 @@ def results():
             {
                 'question': questions[i],
                 'answer': answers[i] if i < len(answers) else '',
-                'evaluation': evaluations[i] if i < len(evaluations) else ''
+                'evaluation': evaluations[i] if i < len(evaluations) else '',
+                'answer_summary': evaluations[i].get('answer_summary', '') if i < len(evaluations) else ''
             }
             for i in range(len(questions))
         ]
@@ -200,7 +201,8 @@ def download_report():
             {
                 'question': questions[i],
                 'answer': answers[i],
-                'evaluation': evaluations[i] if i < len(evaluations) else ''
+                'evaluation': evaluations[i] if i < len(evaluations) else '',
+                'answer_summary': evaluations[i].get('answer_summary', '') if i < len(evaluations) else ''
             }
             for i in range(len(questions)) if i < len(answers)
         ]

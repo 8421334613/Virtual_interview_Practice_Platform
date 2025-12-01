@@ -63,8 +63,107 @@
                             </div>
                         </div>
                         
+                        <!-- Detailed Results -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-info text-white">
+                                <h2 class="h5 mb-0">Detailed Question-by-Question Analysis</h2>
+                            </div>
+                            <div class="card-body">
+                                {% for result in results %}
+                                <div class="mb-4 p-3 border rounded">
+                                    <h5 class="text-primary">Question {{ loop.index }}:</h5>
+                                    <p class="mb-2"><strong>{{ result.question }}</strong></p>
+                                    <h6 class="text-secondary">Your Answer:</h6>
+                                    <p class="mb-2">{{ result.answer }}</p>
+                                    <h6 class="text-secondary">How You Answered:</h6>
+                                    <p class="mb-3 text-muted">{{ result.answer_summary }}</p>
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <small class="text-muted">Relevance: {{ result.evaluation.relevance_score }}/10</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <small class="text-muted">Technical: {{ result.evaluation.technical_score }}/10</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <small class="text-muted">Clarity: {{ result.evaluation.clarity_score }}/10</small>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <small class="text-muted">Overall: {{ result.evaluation.overall_score }}/10</small>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <small class="text-muted"><strong>Feedback:</strong> {{ result.evaluation.feedback }}</small>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
                         <!-- Strengths and Improvements Cards -->
-                        <!-- ... rest of the results template ... -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-success text-white">
+                                        <h3 class="h6 mb-0">Key Strengths</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-unstyled">
+                                            {% for strength in summary.strengths %}
+                                            <li class="mb-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check-circle text-success me-2">
+                                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                                                </svg>
+                                                {{ strength }}
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-header bg-warning text-dark">
+                                        <h3 class="h6 mb-0">Areas for Improvement</h3>
+                                    </div>
+                                    <div class="card-body">
+                                        <ul class="list-unstyled">
+                                            {% for area in summary.improvement_areas %}
+                                            <li class="mb-2">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trending-up text-warning me-2">
+                                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                                </svg>
+                                                {{ area }}
+                                            </li>
+                                            {% endfor %}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-primary text-white">
+                                <h3 class="h6 mb-0">Recommendations for Future Preparation</h3>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    {% for rec in summary.recommendations %}
+                                    <li class="mb-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lightbulb text-primary me-2">
+                                            <path d="M9 21V10a7 7 0 0 1 14 0v11"></path>
+                                            <path d="M9 21h14"></path>
+                                            <path d="M9 21l-1-1 2-2-2-2 1-1"></path>
+                                            <path d="M14 12l-2 2 2 2"></path>
+                                        </svg>
+                                        {{ rec }}
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

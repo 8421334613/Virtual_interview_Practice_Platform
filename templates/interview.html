@@ -182,5 +182,40 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/speech.js') }}"></script>
     <script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+    <script>
+        // Prevent tab switching during interview
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // User switched tabs or minimized window
+                alert('Please stay on this tab to continue the interview. Switching tabs is not allowed.');
+                // Force focus back to this window
+                window.focus();
+            }
+        });
+
+        // Prevent right-click context menu
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // Prevent keyboard shortcuts that might allow tab switching
+        document.addEventListener('keydown', function(e) {
+            // Prevent Ctrl+Tab, Alt+Tab, etc.
+            if ((e.ctrlKey || e.altKey) && (e.key === 'Tab' || e.key === 't' || e.key === 'T')) {
+                e.preventDefault();
+                alert('Tab switching is disabled during the interview. Please stay focused on this page.');
+            }
+        });
+
+        // Additional check for window blur (losing focus)
+        window.addEventListener('blur', function() {
+            setTimeout(function() {
+                if (document.activeElement.tagName !== 'IFRAME') {
+                    alert('Please keep this window in focus. Switching to other applications is not allowed during the interview.');
+                    window.focus();
+                }
+            }, 100);
+        });
+    </script>
 </body>
 </html>
